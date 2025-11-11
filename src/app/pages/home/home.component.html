@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GPS en tiempo real</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="container">
+    <ion-card *ngIf="hasPermission(); else noPermiso">
+      <ion-card-header>
+        <ion-card-title>Ubicación actual</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content *ngIf="position() as pos; else cargando">
+        <div class="coords">
+          <p><strong>Latitud:</strong> {{ pos.lat | number: '1.6-6' }}</p>
+          <p><strong>Longitud:</strong> {{ pos.lng | number: '1.6-6' }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ng-template #cargando>
+      <ion-card>
+        <ion-card-content class="center">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p class="mensaje">Cargando posición...</p>
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+
+    <ng-template #noPermiso>
+      <ion-card color="warning">
+        <ion-card-header>
+          <ion-card-title>Permiso no concedido</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Por favor, activa los permisos de ubicación en los ajustes del sistema.</p>
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+  </div>
+</ion-content>
